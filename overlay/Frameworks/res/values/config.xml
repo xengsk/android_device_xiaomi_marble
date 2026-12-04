@@ -175,8 +175,8 @@
          array. The brightness values must be non-negative and non-decreasing. This must be
          overridden in platform specific overlays -->
     <array name="config_autoBrightnessDisplayValuesNits">
-        <item>3.1</item>
-        <item>4.2</item>
+        <item>1.4</item>
+        <item>2.8</item>
         <item>6.5</item>
         <item>13.0</item>
         <item>21.0</item>
