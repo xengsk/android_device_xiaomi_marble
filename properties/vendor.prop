@@ -1,4 +1,5 @@
 # Display
+ro.vendor.display.dolbyvision.support=true
 vendor.display.idle_time=0
 vendor.display.override_doze_mode=1
 
