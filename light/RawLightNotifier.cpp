@@ -537,9 +537,8 @@ void RawLightNotifier::sendBrightness(int dbv) {
     msg.notifyTypeFloat = static_cast<float>(BRIGHTNESS);
     msg.value = static_cast<float>(dbv);
 
-    if (SscCalApiWrapper::getInstance().processMsg(&msg)) {
-        mLastSentDbv = dbv;
-    }
+    SscCalApiWrapper::getInstance().processMsg(&msg);
+    mLastSentDbv = dbv;
 }
 
 void RawLightNotifier::sendReportedLux(float lux) {
@@ -829,6 +828,18 @@ void RawLightNotifier::updateDisplayState(int powerState, int dbv) {
         }
     }
 }
+
+
+namespace {
+bool readInt(int fd, int* out) {
+    char buf[32] = {};
+    if (lseek(fd, 0, SEEK_SET) < 0) return false;
+    ssize_t n = read(fd, buf, sizeof(buf) - 1);
+    if (n <= 0) return false;
+    *out = atoi(buf);
+    return true;
+}
+}  // namespace
 
 void RawLightNotifier::notify() {
     if (mQueue == nullptr) {
